@@ -55,7 +55,7 @@ When adding or changing questions:
 
 ## Project status and licence
 
-This repository is under active early development. A licence has not yet been selected. Please do not assume that the code or content is licensed for reuse until a licence is added by the project owner.
+This repository is under active early development and is licensed under the [MIT License](LICENSE).
 
 By submitting a contribution, you confirm that you have the right to submit it. Please raise licensing questions in an issue before contributing substantial code or content.
 
