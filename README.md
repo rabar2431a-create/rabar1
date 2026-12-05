@@ -13,7 +13,8 @@ Open `index.html` in a modern browser. No server, account, or build process is n
 - 18 starter multiple-choice questions across Physics, Biology, and Chemistry.
 - Grade, subject, topic, difficulty, and learning-objective metadata for each question.
 - Filter the quiz by subject.
-- Instant answer feedback with explanations.\n- End-of-quiz review of incorrect answers with the correct answer and explanation.
+- Instant answer feedback with explanations.
+- End-of-quiz review of incorrect answers with the correct answer and explanation.
 - Progress indicator, score, and restart option.
 - Responsive interface for desktop and mobile screens.
 
