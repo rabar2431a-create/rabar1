@@ -1,4 +1,6 @@
 "use strict";
+const MAX_QUESTION_BANK_SIZE = 500;
+const MAX_IMPORT_BYTES = 1_000_000;
 let bank = Array.isArray(window.questionBank) ? [...window.questionBank] : [];
 const form = document.querySelector("#question-form");
 const status = document.querySelector("#editor-status");
@@ -65,6 +67,7 @@ form.addEventListener("submit", event => {
     answer:data.get("answer"), explanation:String(data.get("explanation")).trim()
   });
   if (!validQuestion(q)) return showStatus("Please complete every field. Options must be different and the explanation must contain at least 10 characters.","bad");
+  if (bank.length >= MAX_QUESTION_BANK_SIZE) return showStatus("The question bank limit is 500 questions. Export your bank and create a separate bank for more questions.","bad");
   if (bank.some(existing=>existing.id===q.id)) return showStatus("That question ID already exists. Choose a unique ID.","bad");
   bank.push(q);
   updateCount();
@@ -85,9 +88,10 @@ importInput.addEventListener("change",async()=>{
   const file=importInput.files && importInput.files[0];
   if(!file)return;
   try{
+    if(file.size > MAX_IMPORT_BYTES) throw new Error("The JSON file is larger than the 1 MB import limit.");
     const parsed=JSON.parse(await file.text());
-    if(!Array.isArray(parsed)||!parsed.every(validQuestion)){
-      throw new Error("The file must contain a non-empty array of valid questions.");
+    if(!Array.isArray(parsed)||parsed.length>MAX_QUESTION_BANK_SIZE||!parsed.every(validQuestion)){
+      throw new Error("The file must contain no more than 500 valid questions.");
     }
     const ids=parsed.map(q=>q.id.trim());
     if(new Set(ids).size!==ids.length)throw new Error("The imported bank contains duplicate question IDs.");
