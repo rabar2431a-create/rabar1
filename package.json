@@ -1,0 +1,13 @@
+{
+  "name": "science-quiz-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser-based science practice quiz with explanations.",
+  "scripts": {
+    "check": "node --check app.js && node --check questions.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
