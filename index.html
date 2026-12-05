@@ -6,6 +6,7 @@
   <meta name="description" content="An interactive science quiz platform for learning physics, biology and chemistry.">
   <title>Science Quiz | Learn by Testing</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -19,20 +20,17 @@
       <h1>Curiosity starts<br><span>with a question.</span></h1>
       <p class="hero-copy">Test what you know, learn from every answer, and build confidence in science.</p>
       <div class="stats" aria-label="Quiz information">
-        <div><strong id="question-count">8</strong><span>Practice questions</span></div>
+        <div><strong id="question-count">18</strong><span>Practice questions</span></div>
         <div><strong>3</strong><span>Science subjects</span></div>
         <div><strong>∞</strong><span>Ways to learn</span></div>
       </div>
     </section>
     <section class="quiz-panel" aria-labelledby="quiz-title">
       <div class="panel-top">
-        <div>
-          <p class="eyebrow">PRACTICE QUIZ</p>
-          <h2 id="quiz-title">Choose your challenge</h2>
-        </div>
-        <label class="topic-label" for="topic-select">Topic
+        <div><p class="eyebrow">PRACTICE QUIZ</p><h2 id="quiz-title">Choose your challenge</h2></div>
+        <label class="topic-label" for="topic-select">Subject
           <select id="topic-select">
-            <option value="all">All topics</option>
+            <option value="all">All subjects</option>
             <option value="Physics">Physics</option>
             <option value="Biology">Biology</option>
             <option value="Chemistry">Chemistry</option>
@@ -40,24 +38,19 @@
         </label>
       </div>
       <div class="progress-wrap">
-        <div class="progress-meta"><span id="progress-label">Question 1 of 8</span><span id="progress-percent">0%</span></div>
+        <div class="progress-meta"><span id="progress-label">Question 1 of 18</span><span id="progress-percent">0%</span></div>
         <div class="progress-track"><div id="progress-bar"></div></div>
       </div>
       <div id="quiz-content" aria-live="polite">
-        <p class="topic-chip" id="question-topic">PHYSICS</p>
+        <p class="topic-chip" id="question-topic">GRADE 8 · PHYSICS</p>
         <h3 id="question-text">Loading question…</h3>
         <div id="answer-options" class="answers"></div>
         <p id="feedback" class="feedback" role="status"></p>
-        <div class="actions">
-          <button id="next-button" class="primary-button" disabled>Next question <span>→</span></button>
-        </div>
+        <div class="actions"><button id="next-button" class="primary-button" disabled>Next question <span>→</span></button></div>
       </div>
       <div id="results" class="results hidden" aria-live="polite">
-        <div class="result-icon">✓</div>
-        <p class="eyebrow">QUIZ COMPLETED</p>
-        <h3>Your result</h3>
-        <p class="score" id="final-score">0 / 8</p>
-        <p id="result-message"></p>
+        <div class="result-icon">✓</div><p class="eyebrow">QUIZ COMPLETED</p><h3>Your result</h3>
+        <p class="score" id="final-score">0 / 18</p><p id="result-message"></p>
         <button id="restart-button" class="primary-button">Try again ↻</button>
       </div>
     </section>
