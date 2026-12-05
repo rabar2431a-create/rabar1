@@ -4,7 +4,7 @@
   "private": true,
   "description": "A browser-based science practice quiz with explanations.",
   "scripts": {
-    "check": "node --check app.js && node --check questions.js",
+    "check": "node --check app.js && node --check questions.js && node --check teacher.js",
     "test": "node --test"
   },
   "engines": {
