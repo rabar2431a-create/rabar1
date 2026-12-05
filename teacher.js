@@ -4,7 +4,8 @@ const form = document.querySelector("#question-form");
 const status = document.querySelector("#editor-status");
 const count = document.querySelector("#bank-count");
 const downloadButton = document.querySelector("#download-bank");
-const importInput = document.querySelector("#import-bank");\nconst bankList = document.querySelector("#bank-list");
+const importInput = document.querySelector("#import-bank");
+const bankList = document.querySelector("#bank-list");
 
 function showStatus(message, kind="") {
   status.textContent = message;
