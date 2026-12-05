@@ -26,11 +26,11 @@ Open `index.html` in a modern browser. No server, account, or build process is n
 | `index.html` | Page structure and quiz interface |
 | `styles.css` | Responsive visual design |
 | `questions.js` | Reusable question bank and metadata |
-| `app.js` | Quiz logic, feedback, and scoring |
+| `app.js` | Quiz logic, feedback, and scoring |\n| `teacher.html` and `teacher.js` | Local question authoring, review, removal, and JSON import/export |
 | `tests/questions.test.js` | Automated question-bank checks |
 | `.github/workflows/validate.yml` | Automated checks on pushes and pull requests |
 
-## Live website\n\nThe site is configured for GitHub Pages deployment through GitHub Actions. In repository **Settings → Pages**, set the build and deployment source to **GitHub Actions** once. After that, pushes to `main` trigger a deployment. The expected site address is `https://rabar2431a-create.github.io/rabar1/`; it becomes available after the first successful deployment.\n\n## Run checks locally
+## Live website\n\nThe site is configured for GitHub Pages deployment through GitHub Actions. In repository **Settings → Pages**, set the build and deployment source to **GitHub Actions** once. After that, pushes to `main` trigger a deployment. The expected site address is `https://rabar2431a-create.github.io/rabar1/`; it becomes available after the first successful deployment.\n\n## Saving teacher question banks\n\nThe teacher editor works in the current browser session and does not write to the repository or save changes permanently by itself. Download the JSON file to keep a backup. To publish an updated bank in the quiz, review the JSON carefully, then update the question array in `questions.js` and commit the change. Imported questions replace the editor's current in-memory bank.\n\n## Run checks locally
 
 Install Node.js 20 or newer, then run:
 
