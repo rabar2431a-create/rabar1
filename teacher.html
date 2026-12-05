@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create and export science quiz questions for the Science Quiz Platform.">
+  <title>Teacher Question Editor | Science Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="teacher.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span> Science Quiz</a>
+    <a class="header-note" href="index.html">← Back to student quiz</a>
+  </header>
+  <main class="container editor-container">
+    <section class="hero">
+      <p class="eyebrow">TEACHER TOOL</p>
+      <h1>Build your<br><span>question bank.</span></h1>
+      <p class="hero-copy">Create, review, import, and export multiple-choice science questions. Your work stays in this browser unless you choose to download it.</p>
+    </section>
+    <section class="quiz-panel editor-panel">
+      <div class="panel-top"><div><p class="eyebrow">QUESTION AUTHORING</p><h2>Add a question</h2></div><span id="bank-count" class="topic-chip">18 questions loaded</span></div>
+      <form id="question-form">
+        <div class="editor-grid">
+          <label>Question ID<input name="id" required placeholder="e.g. phy-newton-01"></label>
+          <label>Grade<input name="grade" type="number" min="1" max="13" value="8" required></label>
+          <label>Subject<select name="subject"><option>Physics</option><option>Biology</option><option>Chemistry</option></select></label>
+          <label>Topic<input name="topic" required placeholder="e.g. Forces"></label>
+          <label>Difficulty<select name="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+          <label class="wide">Learning objective<input name="objective" required placeholder="What should the learner demonstrate?"></label>
+          <label class="wide">Question<textarea name="question" rows="2" required></textarea></label>
+          <label>Option A<input name="option0" required></label>
+          <label>Option B<input name="option1" required></label>
+          <label>Option C<input name="option2" required></label>
+          <label>Option D<input name="option3" required></label>
+          <label>Correct answer<select name="answer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+          <label class="wide">Explanation<textarea name="explanation" rows="3" required placeholder="Explain why the correct answer is correct."></textarea></label>
+        </div>
+        <div class="actions editor-actions"><button class="primary-button" type="submit">Add to question bank +</button></div>
+      </form>
+      <p id="editor-status" class="feedback" role="status" aria-live="polite">No questions have been changed yet.</p>
+      <div class="editor-tools">
+        <div><h3>Manage question bank</h3><p>Download your complete question bank as JSON, or import a previously saved JSON bank. Importing replaces the current in-browser bank.</p></div>
+        <div class="actions tool-actions"><button id="download-bank" class="primary-button" type="button">Download JSON ↓</button><label class="file-button">Import JSON<input id="import-bank" type="file" accept="application/json,.json"></label></div>
+      </div>
+      <p class="privacy-note">Privacy: questions are processed locally in this browser. Nothing is uploaded. Review imported content before using it with students. Do not include personal student information.</p>
+    </section>
+    <p class="footer-note"><a href="index.html">Return to student quiz</a></p>
+  </main>
+</body>
+</html>
