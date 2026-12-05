@@ -48,7 +48,7 @@ The roadmap is aspirational. Items are not implemented unless they are listed un
 - [ ] Add printable practice sheets and results summaries.
 - [ ] Explore safe class management and saved results, with privacy protections.
 - [ ] Add translations for learners and teachers.
-- [ ] Add automated tests and continuous integration.
+- [ ] Expand automated tests and continuous integration.
 
 ## Contributing
 
@@ -69,7 +69,7 @@ The current prototype uses plain HTML, CSS, and JavaScript. It has no backend, u
 
 ## Licence
 
-A licence has not yet been selected. Until the project owner adds one, do not assume that the code or educational content is licensed for reuse, redistribution, or modification.
+This project is licensed under the [MIT License](LICENSE). You may use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the software, subject to the licence terms and copyright notice.
 
 ## Project maintainer
 
