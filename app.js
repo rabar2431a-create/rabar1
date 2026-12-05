@@ -24,7 +24,7 @@ let answered=false;
 function startQuiz(){
   const selected=topicSelect.value;
   quizQuestions=questions.filter(q=>selected==="all"||q.subject===selected);
-  currentIndex=0;score=0;answered=false;
+  currentIndex=0;score=0;answered=false;responses=[];
   questionCount.textContent=quizQuestions.length;
   quizContent.classList.remove("hidden");
   results.classList.add("hidden");
