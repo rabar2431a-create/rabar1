@@ -69,7 +69,7 @@ importInput.addEventListener("change",async()=>{
     if(new Set(ids).size!==ids.length)throw new Error("The imported bank contains duplicate question IDs.");
     bank=parsed.map(q=>normalized({...q,id:q.id.trim()}));
     updateCount();
-    showStatus("Imported "+bank.length+" questions. Download a backup before leaving this page.","good");
+    showStatus("Imported "+bank.length+" questions. Download a backup before leaving this page. To publish them in the student quiz, update questions.js with the reviewed bank.","good");
   }catch(error){showStatus("Import failed: "+error.message,"bad");}
   importInput.value="";
 });
