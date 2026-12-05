@@ -13,6 +13,29 @@ function showStatus(message, kind="") {
 }
 function updateCount() {
   count.textContent = bank.length + (bank.length === 1 ? " question loaded" : " questions loaded");
+  bankList.replaceChildren();
+  bank.forEach((question, index) => {
+    const item = document.createElement("li");
+    const details = document.createElement("span");
+    details.textContent = question.id + " — " + question.subject + ": " + question.topic + " — " + question.question;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-question";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", "Remove question " + question.id);
+    remove.addEventListener("click", () => {
+      bank.splice(index, 1);
+      updateCount();
+      showStatus("Question removed from this browser's bank. Download JSON to save the change.", "good");
+    });
+    item.append(details, remove);
+    bankList.appendChild(item);
+  });
+  if (!bank.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No questions in the bank. Add a question or import a JSON file.";
+    bankList.appendChild(empty);
+  }
 }
 function validQuestion(q) {
   return q && typeof q.id === "string" && q.id.trim() &&
