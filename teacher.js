@@ -4,7 +4,7 @@ const form = document.querySelector("#question-form");
 const status = document.querySelector("#editor-status");
 const count = document.querySelector("#bank-count");
 const downloadButton = document.querySelector("#download-bank");
-const importInput = document.querySelector("#import-bank");
+const importInput = document.querySelector("#import-bank");\nconst bankList = document.querySelector("#bank-list");
 
 function showStatus(message, kind="") {
   status.textContent = message;
@@ -62,12 +62,12 @@ importInput.addEventListener("change",async()=>{
   if(!file)return;
   try{
     const parsed=JSON.parse(await file.text());
-    if(!Array.isArray(parsed)||parsed.length===0||!parsed.every(validQuestion)){
+    if(!Array.isArray(parsed)||!parsed.every(validQuestion)){
       throw new Error("The file must contain a non-empty array of valid questions.");
     }
-    const ids=parsed.map(q=>q.id);
+    const ids=parsed.map(q=>q.id.trim());
     if(new Set(ids).size!==ids.length)throw new Error("The imported bank contains duplicate question IDs.");
-    bank=parsed.map(normalized);
+    bank=parsed.map(q=>normalized({...q,id:q.id.trim()}));
     updateCount();
     showStatus("Imported "+bank.length+" questions. Download a backup before leaving this page.","good");
   }catch(error){showStatus("Import failed: "+error.message,"bad");}
