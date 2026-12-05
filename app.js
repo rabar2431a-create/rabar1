@@ -1,13 +1,4 @@
-const questions = [
-  {topic:"Physics",question:"What is the SI unit of speed?",options:["Metre","Metre per second","Second","Kilogram"],answer:1,explanation:"Speed is distance travelled per unit time, so its SI unit is metres per second (m/s)."},
-  {topic:"Physics",question:"A cyclist travels 120 metres in 10 seconds. What is the average speed?",options:["12 m/s","10 m/s","1200 m/s","0.12 m/s"],answer:0,explanation:"Average speed = distance ÷ time = 120 ÷ 10 = 12 m/s."},
-  {topic:"Physics",question:"Which force pulls objects towards the centre of Earth?",options:["Friction","Magnetism","Gravity","Air resistance"],answer:2,explanation:"Gravity is the attractive force between objects with mass. Earth's gravity pulls objects towards its centre."},
-  {topic:"Biology",question:"Which cell structure controls most cell activities?",options:["Cell membrane","Nucleus","Cytoplasm","Cell wall"],answer:1,explanation:"The nucleus contains genetic material and controls many of the cell's activities."},
-  {topic:"Biology",question:"Which process do green plants use to make glucose?",options:["Respiration","Digestion","Photosynthesis","Transpiration"],answer:2,explanation:"Photosynthesis uses light energy to make glucose from carbon dioxide and water."},
-  {topic:"Biology",question:"What is an ecosystem?",options:["Only the animals in an area","A place with no living things","Living organisms interacting with each other and their environment","Only the plants in a habitat"],answer:2,explanation:"An ecosystem includes a community of organisms and the non-living parts of their environment, interacting together."},
-  {topic:"Chemistry",question:"What is the chemical symbol for oxygen?",options:["Ox","O","Og","O₂ only"],answer:1,explanation:"The chemical symbol for the element oxygen is O. Oxygen gas commonly exists as O₂ molecules."},
-  {topic:"Chemistry",question:"Which state of matter has a fixed volume but no fixed shape?",options:["Solid","Liquid","Gas","All states"],answer:1,explanation:"A liquid has a fixed volume but takes the shape of its container."}
-];
+const questions = window.questionBank;
 
 const topicSelect=document.querySelector("#topic-select");
 const questionCount=document.querySelector("#question-count");
@@ -32,7 +23,7 @@ let answered=false;
 
 function startQuiz(){
   const selected=topicSelect.value;
-  quizQuestions=questions.filter(q=>selected==="all"||q.topic===selected);
+  quizQuestions=questions.filter(q=>selected==="all"||q.subject===selected);
   currentIndex=0;score=0;answered=false;
   questionCount.textContent=quizQuestions.length;
   quizContent.classList.remove("hidden");
@@ -43,7 +34,7 @@ function startQuiz(){
 function renderQuestion(){
   const q=quizQuestions[currentIndex];
   answered=false;
-  questionTopic.textContent=q.topic.toUpperCase();
+  questionTopic.textContent=`GRADE ${q.grade} · ${q.subject.toUpperCase()} · ${q.topic} · ${q.difficulty}`;
   questionText.textContent=q.question;
   answerOptions.innerHTML="";
   feedback.textContent="";
