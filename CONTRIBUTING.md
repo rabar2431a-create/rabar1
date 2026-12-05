@@ -1,62 +1,63 @@
 # Contributing to Science Quiz Platform
 
-Thank you for considering a contribution! This project aims to make science practice clearer and more accessible for students and teachers.
+Thank you for helping make science practice clearer and more accessible.
 
 ## Ways to contribute
 
-You do not need to be an expert developer. Helpful contributions include:
+- Review scientific accuracy and Grade 8 suitability.
+- Add questions with useful explanations and learning objectives.
+- Fix bugs or improve keyboard and screen-reader accessibility.
+- Improve mobile usability, documentation, or translations.
+- Suggest features that solve a real classroom problem.
 
-- Reporting a reproducible bug.
-- Suggesting a feature that solves a real classroom problem.
-- Improving accessibility, mobile usability, or performance.
-- Reviewing scientific wording and explanations.
-- Adding carefully checked questions with answers and explanations.
-- Improving documentation or translating the interface.
+## Before starting
 
-## Before you start
+1. Search existing issues and pull requests.
+2. Open an issue before substantial changes so the approach can be discussed.
+3. Ask questions if an issue is unclear. First-time contributors are welcome.
 
-1. Check the existing issues to see whether the topic is already being discussed.
-2. For a substantial change, open an issue first and explain the problem and proposed solution.
-3. Ask questions if a task is unclear. Beginner-friendly contributions are welcome.
+## Run the project
 
-## Development
+The quiz runs by opening `index.html` in a modern browser. Node.js 20 or newer is needed only to run the automated checks:
 
-This is currently a simple browser-based project using HTML, CSS, and vanilla JavaScript. No build tools are required.
+```bash
+npm run check
+npm test
+```
 
-1. Fork the repository.
-2. Clone your fork.
-3. Open `index.html` in a modern browser.
-4. Make your change on a separate branch.
-5. Test the quiz in the browser, including topic filtering, answer feedback, next question, results, and restart.
-6. Check the layout at desktop and mobile widths.
-7. Commit your change with a clear message.
-8. Open a pull request describing what changed and how you tested it.
+## Adding questions
 
-## Science question quality
+Add questions to `questions.js`. Each question must have:
 
-When adding or changing questions:
+- A unique `id`.
+- `grade`, `subject`, `topic`, and `difficulty`.
+- A clear `objective` describing what the learner should demonstrate.
+- One clearly worded question and four distinct options.
+- `answer` as the zero-based index of the correct option.
+- An explanation that teaches why the answer is correct.
 
-- Use scientifically accurate, age-appropriate language.
-- Provide one unambiguously correct answer for multiple-choice questions.
-- Check that the explanation teaches why the answer is correct.
-- Include units in numerical questions and use them consistently.
-- Identify the subject and topic.
-- Cite a reliable source in the pull request for facts that may be disputed or are not standard curriculum knowledge.
-- Do not include student names, personal data, or private classroom information.
+Use the existing question format. Keep wording age-appropriate, include units in calculations, and check that distractors are plausible but not misleading. For claims beyond standard curriculum knowledge, include a reliable reference in the pull request. Do not claim full Cambridge syllabus alignment without checking the relevant syllabus and learning objective.
+
+## Test your changes
+
+1. Run `npm run check`.
+2. Run `npm test`.
+3. Open `index.html` and test all subjects, answer feedback, next question, results, and restart.
+4. Check desktop and mobile layouts if the interface changed.
 
 ## Pull request checklist
 
-- [ ] The change addresses an issue or clearly explains its purpose.
-- [ ] I tested the affected functionality in a browser.
-- [ ] I checked the mobile layout if the interface changed.
-- [ ] I checked scientific accuracy if questions or explanations changed.
-- [ ] I updated documentation where needed.
-- [ ] I did not add secrets, credentials, or personal student information.
+- [ ] My change has a clear purpose or is linked to an issue.
+- [ ] I ran the automated checks.
+- [ ] I tested affected browser functionality.
+- [ ] I checked scientific accuracy for content changes.
+- [ ] I updated documentation when necessary.
+- [ ] I added no secrets or private student information.
 
-## Project status and licence
+## Privacy and licence
 
-This repository is under active early development and is licensed under the [MIT License](LICENSE).
+Never commit student names, contact details, grades, medical information, passwords, API keys, or private classroom records.
 
-By submitting a contribution, you confirm that you have the right to submit it. Please raise licensing questions in an issue before contributing substantial code or content.
+This project is licensed under the [MIT License](LICENSE). By submitting a contribution, you confirm that you have the right to submit it.
 
-Thank you for helping make science learning better!
+Thank you!
