@@ -14,7 +14,7 @@
     <a class="brand" href="index.html"><span class="brand-mark">✦</span> Science Quiz</a>
     <a class="header-note" href="index.html">← Back to student quiz</a>
   </header>
-  <main class="container editor-container">
+  <main id="main-content" class="container editor-container">
     <section class="hero">
       <p class="eyebrow">TEACHER TOOL</p>
       <h1>Build your<br><span>question bank.</span></h1>
@@ -45,7 +45,7 @@
         <div><h3>Manage question bank</h3><p>Download your complete question bank as JSON, or import a previously saved JSON bank. Importing replaces the current in-browser bank.</p></div>
         <div class="actions tool-actions"><button id="download-bank" class="primary-button" type="button">Download JSON ↓</button><label class="file-button">Import JSON<input id="import-bank" type="file" accept="application/json,.json"></label></div>
       </div>
-      <p class="privacy-note">Privacy: questions are processed locally in this browser. Nothing is uploaded. Review imported content before using it with students. Do not include personal student information.</p>
+      <section class="bank-list-section" aria-labelledby="bank-list-title">\n        <h3 id="bank-list-title">Questions in this bank</h3>\n        <p class="bank-list-help">Review or remove questions before exporting your bank.</p>\n        <ul id="bank-list" class="bank-list"></ul>\n      </section>\n      <p class="privacy-note">Privacy: questions are processed locally in this browser. Nothing is uploaded. Review imported content before using it with students. Do not include personal student information.</p>
     </section>
     <p class="footer-note"><a href="index.html">Return to student quiz</a></p>
   </main>
