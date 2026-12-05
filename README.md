@@ -30,7 +30,7 @@ Open `index.html` in a modern browser. No server, account, or build process is n
 | `tests/questions.test.js` | Automated question-bank checks |
 | `.github/workflows/validate.yml` | Automated checks on pushes and pull requests |
 
-## Run checks locally
+## Live website\n\nThe site is configured for GitHub Pages deployment through GitHub Actions. In repository **Settings → Pages**, set the build and deployment source to **GitHub Actions** once. After that, pushes to `main` trigger a deployment. The expected site address is `https://rabar2431a-create.github.io/rabar1/`; it becomes available after the first successful deployment.\n\n## Run checks locally
 
 Install Node.js 20 or newer, then run:
 
