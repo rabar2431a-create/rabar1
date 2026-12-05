@@ -13,7 +13,7 @@ Open `index.html` in a modern browser. No server, account, or build process is n
 - 18 starter multiple-choice questions across Physics, Biology, and Chemistry.
 - Grade, subject, topic, difficulty, and learning-objective metadata for each question.
 - Filter the quiz by subject.
-- Instant answer feedback with explanations.
+- Instant answer feedback with explanations.\n- End-of-quiz review of incorrect answers with the correct answer and explanation.
 - Progress indicator, score, and restart option.
 - Responsive interface for desktop and mobile screens.
 
@@ -54,7 +54,7 @@ You do not need Node.js to open and use the browser quiz.
 
 - [ ] Teacher-reviewed alignment to specific Cambridge learning objectives.
 - [ ] More questions, including calculations and structured response questions.
-- [x] Local teacher question authoring with JSON import/export.
+- [x] Local teacher question authoring, question-bank review/removal, and JSON import/export.
 - [x] Visible keyboard focus indicators and reduced-motion support; full screen-reader review remains planned.
 - [ ] Printable practice sheets and results summaries.
 - [ ] Translation support.
