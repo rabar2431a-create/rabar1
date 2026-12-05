@@ -20,6 +20,7 @@ let quizQuestions=[];
 let currentIndex=0;
 let score=0;
 let answered=false;
+let responses=[];
 
 function startQuiz(){
   const selected=topicSelect.value;
@@ -66,6 +67,7 @@ function chooseAnswer(selectedIndex){
     if(index===q.answer)button.classList.add("correct");
     else if(index===selectedIndex)button.classList.add("incorrect");
   });
+  responses.push({question:q,selectedIndex});
   if(selectedIndex===q.answer){
     score++;
     feedback.textContent=`Correct! ${q.explanation}`;
@@ -83,6 +85,24 @@ function showResults(){
   finalScore.textContent=`${score} / ${quizQuestions.length}`;
   const percentage=Math.round((score/quizQuestions.length)*100);
   resultMessage.textContent=percentage===100?"Excellent work! You answered every question correctly.":percentage>=70?"Great effort! Review the explanations and keep practising.":percentage>=40?"Good start. Revisit the topics and try again.":"Keep learning. Every attempt helps you improve.";
+  const reviewList=document.querySelector("#review-list");
+  reviewList.replaceChildren();
+  const incorrect=responses.filter(response=>response.selectedIndex!==response.question.answer);
+  const reviewHeading=document.querySelector("#review-heading");
+  reviewHeading.textContent=incorrect.length?"Review your incorrect answers":"Perfect score — nothing to review!";
+  incorrect.forEach(({question,selectedIndex})=>{
+    const item=document.createElement("li");
+    const prompt=document.createElement("strong");
+    prompt.textContent=question.question;
+    const chosen=document.createElement("p");
+    chosen.textContent="Your answer: "+question.options[selectedIndex];
+    const correct=document.createElement("p");
+    correct.textContent="Correct answer: "+question.options[question.answer];
+    const explanation=document.createElement("p");
+    explanation.textContent=question.explanation;
+    item.append(prompt,chosen,correct,explanation);
+    reviewList.appendChild(item);
+  });
   progressLabel.textContent="Quiz completed";
   progressPercent.textContent="100%";
   progressBar.style.width="100%";
